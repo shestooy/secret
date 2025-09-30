@@ -1,0 +1,17 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: go-app
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      ADDRESS: 0.0.0.0:8080
+      LOG_LEVEL: info
+      FILE_PATH: /app/pkg/dataset/dataset.csv
+      PATH_TO_HTML:
+      PATH_TO_STATIC:
+    volumes:
+      - ./pkg:/app/pkg
